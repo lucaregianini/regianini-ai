@@ -1,74 +1,66 @@
-<div align="center">
-
-<img src="web/icon.svg" width="96" alt="">
+![Regianini AI on the web and iPhone](docs/images/hero.png)
 
 # Regianini AI
 
-**A private AI assistant for my family. It runs on our own PC, with apps for iPhone, Mac, Windows and the web.**
+**A private AI assistant for my family.** It works like the AI chat apps you know, but it runs on a PC in our home instead of a company's servers. We use it from iPhone, Mac, Windows or a browser.
 
-![Swift](https://img.shields.io/badge/SwiftUI-iPhone_%26_Mac-F05138?logo=swift&logoColor=white)
-![Python](https://img.shields.io/badge/Python-standard_library_only-3776AB?logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-no_framework-F7DF1E?logo=javascript&logoColor=black)
-![C#](https://img.shields.io/badge/C%23-Windows_app-512BD4)
+- **Chat** about anything, with photos, PDFs and voice
+- **Work on code**: it suggests a change, and nothing happens until you approve it
+- **Synced**: each person's chats follow them across their own devices
+- **Works away from home** too, and sends a notification when a long answer is ready
 
-<img src="docs/images/demo.gif" width="800" alt="An answer being written in the web app">
+![An answer being written in the web app](docs/images/demo.gif)
 
-</div>
+## iPhone
 
-Most AI assistants send everything you type to someone else's servers. This one doesn't. The language model runs on a PC at home, and the family uses it from any device, at home or away.
+<table>
+<tr>
+<td align="center"><img src="docs/images/iphone-home.png" width="240" alt="iPhone home screen"><br><br><b>Home</b><br>Start a chat in one tap</td>
+<td align="center"><img src="docs/images/iphone-chat.png" width="240" alt="iPhone chat"><br><br><b>Chat</b><br>Answers with code and tables</td>
+<td align="center"><img src="docs/images/iphone-work.png" width="240" alt="iPhone coding session"><br><br><b>Work</b><br>Approve each code change</td>
+</tr>
+</table>
 
-## What it does
-
-- **Chat** with streamed answers, code, tables, photos, PDFs and voice
-- **Work** on real code: it reads a project, proposes changes as diffs and waits for approval
-- **Follows each person**: chats and memory sync across their own devices
-- **Keeps going**: close the app and the answer still finishes, then a notification arrives
-- **English and Portuguese**
-
-## On every platform
-
-### Web
-
-| Home | Work: a change waiting for approval |
-|---|---|
-| ![Web home screen](docs/images/web-home.png) | ![Web coding session](docs/images/web-work.png) |
-
-### iPhone
-
-![iPhone home, chat and coding session](docs/images/iphone.png)
-
-### Mac
+## Mac
 
 ![Mac app](docs/images/mac.png)
 
-### Windows
+## Windows
 
 ![Windows app](docs/images/windows.png)
 
-<sub>This Windows picture is from an earlier build. The app shows the same interface as the web version, in its own window.</sub>
+<sub>From an earlier build.</sub>
 
-<sub>The other pictures come from a demo server with sample chats and scripted answers. No real conversations are shown.</sub>
+## Web
+
+| Home | Coding session |
+|---|---|
+| ![Web home screen](docs/images/web-home.png) | ![Web coding session](docs/images/web-work.png) |
+
+<sub>All chats and projects shown are samples. No real conversations appear here.</sub>
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  A[iPhone · Mac · Windows · Web] --> S[Python server]
-  S --> Q[Qwen in Ollama]
-  S --> W[Whisper speech]
-  S --> H[(Home Assistant<br>chats and memory)]
+  A[iPhone · Mac · Windows · Web] --> S[Server on the home PC]
+  S --> Q[AI model<br>Qwen in Ollama]
+  S --> W[Speech<br>Whisper]
+  S --> H[(Chats and memory<br>Home Assistant)]
 ```
 
-- **Server:** Python with no third-party packages
-- **Apple apps:** one SwiftUI codebase for iPhone and Mac, with Liquid Glass
-- **Web app:** plain JavaScript, no framework and no build step
-- **Security:** one key per device, one-time pairing codes, TLS with a pinned certificate, and notifications that Apple can't read
+| Part | Built with |
+|---|---|
+| iPhone and Mac | SwiftUI, one shared codebase |
+| Windows | C# and WebView2 |
+| Web | Plain JavaScript, no framework |
+| Server | Python, no third-party packages |
 
-More detail: [Architecture](docs/ARCHITECTURE.md).
+Every device gets its own key through a one-time pairing code, and connections from the apps are encrypted. The [architecture page](docs/ARCHITECTURE.md) explains more.
 
-## Try it without a graphics card
+## Try it
 
-The test suite includes a stand-in for the model.
+You don't need a graphics card. The tests include a stand-in for the AI model.
 
 ```bash
 python3 tests/mock_ollama.py &
@@ -77,9 +69,10 @@ OLLAMA_HOST=127.0.0.1:11555 AI_WEB_PORT=8790 AI_WEB_DATA=/tmp/regianini python3 
 
 Then open `http://localhost:8790`.
 
-To build the Apple apps, install [XcodeGen](https://github.com/yonaskolb/XcodeGen), put your own team ID in `apple/project.yml`, and run `apple/build.sh mac` or `apple/build.sh ios`.
+<details>
+<summary>Build the Apple apps and run the tests</summary>
 
-## Tests
+Install [XcodeGen](https://github.com/yonaskolb/XcodeGen), put your own team ID in `apple/project.yml`, then run `apple/build.sh mac` or `apple/build.sh ios`.
 
 ```bash
 node --test tests/*.test.js
@@ -89,18 +82,16 @@ python3 -m unittest tests/accounts_test.py
 apple/build.sh test
 ```
 
-They cover pairing, permissions, staying inside the project folder, streaming, sync between devices and Markdown rendering.
+</details>
 
 ## Known limits
 
-- One PC does all the work, so it has to be on
-- On Windows, an approved command isn't sandboxed. On a Mac it is
-- Browsers on the home network use plain HTTP, so they don't get synced chats
+- The PC has to be on.
+- Approved commands run in a sandbox on a Mac, but not on Windows.
+- Browsers on the home network use plain HTTP, so they don't get synced chats.
 
 ## How I built this
 
-I decided what it should do, how it should look and what must stay private, and tested it on my own devices. I used AI coding assistants to write much of the code, and checked it with the tests above and on real hardware.
+I decided what it should do, how it should look and what must stay private, then tested it on my own devices. I used AI coding assistants to write much of the code.
 
-## Licence
-
-[MIT](LICENSE)
+[MIT licence](LICENSE)
