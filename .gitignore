@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.build/
+*.xcodeproj/
+xcuserdata/
+*.p8
+settings.json
+devices.json
+speech/
+windows/dist/
+windows/bin/
+windows/obj/
+*.log

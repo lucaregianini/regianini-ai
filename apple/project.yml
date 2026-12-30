@@ -1,0 +1,150 @@
+# Run `xcodegen` here after changing this file or adding source files.
+name: LocalAI
+options:
+  bundleIdPrefix: com.lucar
+  deploymentTarget: { iOS: "26.0", macOS: "26.0" }
+settings:
+  base:
+    APP_DISPLAY_NAME: Regianini AI # the name people see, in both apps
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "25"
+    DEVELOPMENT_TEAM: YOURTEAMID
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: "YES"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+targetTemplates:
+  App:
+    type: application
+    sources: [Shared, Assets.xcassets]
+    info:
+      properties: &info
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleURLTypes: [{ CFBundleURLName: com.lucar.localai, CFBundleURLSchemes: [regianini] }] # opens a chat from a notification
+        NSLocalNetworkUsageDescription: Connects to the AI running on your own PC.
+        NSMicrophoneUsageDescription: Lets you speak a message instead of typing it. The sound goes only to your own PC, which writes it down.
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+targets:
+  LocalAI-iOS:
+    templates: [App]
+    platform: iOS
+    info:
+      path: Info-iOS.plist
+      properties:
+        UILaunchScreen: { UIColorName: LaunchBackground }
+        NSCameraUsageDescription: Lets you take a photo and ask about it. The photo goes only to your own PC.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    entitlements:
+      path: LocalAI-iOS.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.lucar.localai] # where the share sheet leaves things
+        aps-environment: development # Apple changes this to production in TestFlight builds
+        keychain-access-groups: [$(AppIdentifierPrefix)com.lucar.localai, $(AppIdentifierPrefix)com.lucar.localai.shared] # the first is where the device key stays
+    dependencies: [{ target: Notify }, { target: Share }]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.lucar.localai
+      PRODUCT_NAME: Regianini AI
+      PRODUCT_MODULE_NAME: LocalAI
+      TARGETED_DEVICE_FAMILY: "1"
+  Notify: # shows what a locked notification says
+    type: app-extension
+    platform: iOS
+    sources: [Notify, Shared/Sealed.swift]
+    info:
+      path: Info-Notify.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+    entitlements:
+      path: Notify.entitlements
+      properties:
+        keychain-access-groups: [$(AppIdentifierPrefix)com.lucar.localai.shared]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.lucar.localai.notify
+      SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+      TARGETED_DEVICE_FAMILY: "1"
+  Share: # "Regianini AI" in other apps' share sheets
+    type: app-extension
+    platform: iOS
+    sources: [Share, Shared/Inbox.swift]
+    info:
+      path: Info-Share.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsImageWithMaxCount: 8
+              NSExtensionActivationSupportsFileWithMaxCount: 8
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsText: true
+    entitlements:
+      path: Share.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.lucar.localai]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.lucar.localai.share
+      TARGETED_DEVICE_FAMILY: "1"
+  LocalAI-macOS:
+    templates: [App]
+    platform: macOS
+    info:
+      path: Info-macOS.plist
+      properties:
+        LSApplicationCategoryType: public.app-category.productivity
+    entitlements:
+      path: LocalAI-macOS.entitlements
+      properties:
+        com.apple.security.device.audio-input: true
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.lucar.localai.mac
+      PRODUCT_NAME: Regianini AI
+      PRODUCT_MODULE_NAME: LocalAI
+      ENABLE_HARDENED_RUNTIME: "YES"
+  LocalAI-macOS-TestFlight: # for everyone else's Mac: the same app in Apple's app sandbox, without coding in that Mac's own folders
+    templates: [App]
+    platform: macOS
+    info:
+      path: Info-macOS-TestFlight.plist
+      properties:
+        LSApplicationCategoryType: public.app-category.productivity
+    entitlements:
+      path: LocalAI-macOS-TestFlight.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.device.audio-input: true
+        com.apple.security.files.user-selected.read-only: true
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.lucar.localai # the iPhone app's, so both share one page and one link on TestFlight
+      PRODUCT_NAME: Regianini AI
+      PRODUCT_MODULE_NAME: LocalAI
+      ENABLE_HARDENED_RUNTIME: "YES"
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) SANDBOXED
+  Tests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies: [{ target: LocalAI-macOS }]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.lucar.localai.tests
+      GENERATE_INFOPLIST_FILE: "YES"
+      TEST_HOST: $(BUILT_PRODUCTS_DIR)/Regianini AI.app/Contents/MacOS/Regianini AI
+      BUNDLE_LOADER: $(TEST_HOST)
+schemes:
+  LocalAI-iOS: { build: { targets: { LocalAI-iOS: all } } }
+  LocalAI-macOS-TestFlight: { build: { targets: { LocalAI-macOS-TestFlight: all } } }
+  LocalAI-macOS: { build: { targets: { LocalAI-macOS: all } }, test: { targets: [Tests] } }

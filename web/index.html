@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#151515">
+<meta name="app-name" content="{{APP_NAME}}">
+<title>{{APP_NAME}}</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b93ff"/><stop offset=".55" stop-color="#2f63ff"/><stop offset="1" stop-color="#1b3fd6"/></linearGradient>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 8.500V17A2.500 2.500 0 0 0 6 19.500h12a2.500 2.500 0 0 0 2.500-2.500v-7A2.500 2.500 0 0 0 18 7.500h-6L10 5H6A2.500 2.500 0 0 0 3.500 7.500z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.500 3.500H8A2.500 2.500 0 0 0 5.500 6v12A2.500 2.500 0 0 0 8 20.500h8a2.500 2.500 0 0 0 2.500-2.500V8.500zM13.500 3.500v5h5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="i-compose" viewBox="0 0 24 24"><path d="M12.500 4.500H8A3.500 3.500 0 0 0 4.500 8v8A3.500 3.500 0 0 0 8 19.500h8a3.500 3.500 0 0 0 3.500-3.500v-4.500M10 14l.6-2.900 7.200-7.200a1.600 1.600 0 0 1 2.300 2.300l-7.200 7.200z"/></symbol>
+    <symbol id="i-temporary" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500" stroke-dasharray="3.800 2.876"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500l4.500 4.500"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="3"/><path d="M9.500 4.500v15"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.500 11v5M13.500 11v5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path stroke-width="2.600" d="M6 12h.01M12 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4.500h6l-.6 6 2.600 3H7l2.600-3zM12 13.500V20"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.500V4M8 7.500L12 3.500l4 4M7.500 11H6v8.500h12V11h-1.500"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 19.500c1-3.500 4-5 7.500-5s6.500 1.500 7.500 5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3.500" width="10" height="17" rx="2.500"/><path d="M11 17.500h2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 4a5.500 5.500 0 0 0-5.500 5.500c0 5-2 6.500-2 6.500h15s-2-1.500-2-6.500A5.500 5.500 0 0 0 12 4zM10.300 19a2 2 0 0 0 3.400 0"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="11" rx="2.500"/><path d="M15.500 8.500V7A2.500 2.500 0 0 0 13 4.500H7A2.500 2.500 0 0 0 4.500 7v6A2.500 2.500 0 0 0 7 15.500h1.500"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><rect x="3.500" y="5" width="13" height="10" rx="2"/><path d="M7 19h5"/><rect x="15" y="9.500" width="5.500" height="10" rx="1.500" fill="var(--bg)"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.200-5.100L19 9M19 4.500V9h-4.500"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M5.500 12.500L12 19l6.500-6.500"/></symbol>
+    <symbol id="i-think" viewBox="0 0 24 24"><path d="M9 18.500h6M10 21h4M12 3a6.500 6.500 0 0 0-3.800 11.800c.6.400.8 1 .8 1.700h6c0-.7.2-1.300.8-1.700A6.500 6.500 0 0 0 12 3z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7.500 4.500 4 4.500v13c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2v-13c-3.500 0-6 .5-8 2zM12 6.500v13"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.500 19.500l1-4.500L16 4.500l3.500 3.500L9 18.500zM13.500 7l3.500 3.500"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 7l1.500 1.500L8 5.500M4 16l1.500 1.500L8 14.500M12 7.500h8M12 16.500h8"/></symbol>
+  </defs>
+</svg>
+
+<aside id="sidebar" class="sidebar" aria-label="Chats">
+  <div class="brand">
+    <svg class="mark" viewBox="11 5 78 66" aria-hidden="true"><path class="quiff" d="M38 10C36 -4 48 -14 66 -11C60 -8 59 -5 60 -2C66 -4 71 -2 74 2C66 2 62 6 60 11Z"/><rect class="head" x="11" y="5" width="78" height="66" rx="30"/><rect class="screen" x="21" y="18" width="58" height="40" rx="17"/><g class="gaze"><g class="open"><rect x="37" y="29.500" width="8" height="17" rx="4"/><rect x="55" y="29.500" width="8" height="17" rx="4"/></g><path class="smiling" d="M35 42.500Q41 32.500 47 42.500M53 42.500Q59 32.500 65 42.500"/><path class="closed" d="M36 39.500H46M54 39.500H64"/></g></svg>
+    <span>{{APP_NAME}}</span>
+    <button id="close-sidebar" class="bare" type="button" aria-label="Hide chats"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></button>
+  </div>
+  <div class="side-actions">
+    <label id="search-row" class="side-row search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="search" type="search" placeholder="Search" aria-label="Search chats" autocomplete="off" spellcheck="false"></label>
+    <button id="new-chat" class="side-row" type="button"><svg class="icon" aria-hidden="true"><use href="#i-compose"/></svg>New chat</button>
+  </div>
+  <nav id="chats" class="chats" aria-label="Saved chats"></nav>
+  <div class="side-foot">
+  <button id="person-button" class="side-row" type="button" hidden><i id="person-letter" class="avatar" aria-hidden="true"></i><span id="person-name"></span></button>
+  <button id="devices-button" class="side-row" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-devices"/></svg>Phones and Macs</button>
+  <div id="stats" class="stats" role="dialog" aria-label="How busy your PC is" inert>
+    <div class="stats-head"><strong id="stats-name">Your PC</strong><span id="stats-model"></span></div>
+    <div id="stats-rows"></div>
+  </div>
+  <button id="status" class="status" type="button" aria-expanded="false" aria-controls="stats" data-state="loading">
+    <span class="dot" aria-hidden="true"></span><span id="status-text" role="status">Connecting…</span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+  </button>
+  </div>
+</aside>
+<div id="scrim" class="scrim"></div>
+
+<div class="page">
+  <div class="sky" aria-hidden="true"></div>
+  <header class="topbar">
+    <button id="open-sidebar" class="glass round" type="button" aria-label="Show chats" aria-controls="sidebar"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></button>
+    <span class="spacer"></span>
+    <button id="temporary" class="glass round temporary" type="button" aria-label="Temporary chat" title="Temporary chat" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-temporary"/></svg></button>
+    <button id="new-chat-top" class="glass round" type="button" aria-label="New chat"><svg class="icon" aria-hidden="true"><use href="#i-compose"/></svg></button>
+  </header>
+
+  <div id="modes" class="modes" role="group" aria-label="What to start" data-mode="chat" hidden>
+    <button id="mode-chat" type="button" aria-pressed="true">Chat</button><button id="mode-code" type="button" aria-pressed="false">Work</button>
+  </div>
+
+  <main id="scroller" class="scroller"><div id="thread" class="thread"></div><div id="code-thread" class="thread" hidden></div></main>
+
+  <section id="empty" class="empty">
+    <div class="hello">
+      <h1 id="greeting">Hello</h1>
+      <p id="temporary-text" hidden>It isn’t saved, doesn’t use or add memories, and is gone when you leave it.</p>
+    </div>
+    <div class="below">
+      <div id="offline" class="notice" hidden>
+        <div><strong id="offline-title"></strong><p id="offline-text"></p></div>
+        <button id="offline-retry" class="glass pill" type="button">Try again</button>
+      </div>
+      <div class="code-home">
+        <div class="ideas folders" id="folders"></div>
+        <p id="folder-text"></p>
+      </div>
+      <div class="ideas" id="ideas">
+        <button type="button" data-prompt="Explain this to me in plain words: "><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Explain something</button>
+        <button type="button" data-prompt="Help me write a message to "><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>Write a message</button>
+        <button type="button" data-prompt="Find the problem in this code and fix it:&#10;&#10;"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Fix some code</button>
+        <button type="button" data-prompt="Make a step-by-step plan for "><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Make a plan</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="dock" class="dock">
+    <button id="to-latest" class="glass round to-latest" type="button" aria-label="Jump to the latest message" inert><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+    <button id="buddy" class="buddy" type="button" tabindex="-1" aria-hidden="true"><svg class="mark" viewBox="11 5 78 66" aria-hidden="true"><path class="quiff" d="M38 10C36 -4 48 -14 66 -11C60 -8 59 -5 60 -2C66 -4 71 -2 74 2C66 2 62 6 60 11Z"/><rect class="head" x="11" y="5" width="78" height="66" rx="30"/><rect class="screen" x="21" y="18" width="58" height="40" rx="17"/><g class="gaze"><g class="open"><rect x="37" y="29.500" width="8" height="17" rx="4"/><rect x="55" y="29.500" width="8" height="17" rx="4"/></g><path class="smiling" d="M35 42.500Q41 32.500 47 42.500M53 42.500Q59 32.500 65 42.500"/><path class="closed" d="M36 39.500H46M54 39.500H64"/></g></svg></button>
+    <form id="composer" class="composer" autocomplete="off">
+      <div id="files" class="files" hidden></div>
+      <button id="attach" class="attach" type="button" aria-label="Add photos and files" title="Add photos and files"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <input id="file-input" type="file" multiple hidden>
+      <textarea id="input" rows="1" placeholder="Ask {{APP_NAME}}" data-placeholder="Ask {{APP_NAME}}" aria-label="Message" enterkeyhint="send"></textarea>
+      <button id="code-mode" class="model code-mode" type="button" data-mode="ask" aria-haspopup="dialog" aria-expanded="false" aria-controls="mode-menu" hidden><span id="code-mode-name">Ask First</span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <button id="model-button" class="model" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="model-menu"><span id="model-name">Loading…</span><span id="think-label" class="dim">Thinking</span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <button id="mic" class="mic" type="button" aria-label="Speak your message" title="Speak" data-state="idle" hidden><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span class="square" aria-hidden="true"></span></button>
+      <button id="send" class="send" type="submit" aria-label="Send message" data-mode="send" disabled><svg class="icon arrow" aria-hidden="true"><use href="#i-up"/></svg><span class="square" aria-hidden="true"></span></button>
+    </form>
+    <div id="mode-menu" class="menu mode-menu" role="listbox" aria-label="Permissions" inert></div>
+    <div id="model-menu" class="menu" role="dialog" aria-label="Model settings" inert>
+      <div id="model-list" role="listbox" aria-label="Model"></div>
+      <button id="think" class="think-row" type="button" role="switch" aria-checked="true"><svg class="icon" aria-hidden="true"><use href="#i-think"/></svg><span>Think first<small>Slower, better for hard questions</small></span><i class="switch" aria-hidden="true"></i></button>
+      <label id="language-row" class="language-row" hidden><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>I speak</span>
+        <select id="language"><option value="auto">Any language</option><option value="en">English</option><option value="pt">Português</option><option value="it">Italiano</option><option value="es">Español</option></select></label>
+    </div>
+  </div>
+  <p id="foot" class="foot">Runs on your PC. It can make mistakes.</p>
+</div>
+
+<div id="toast" class="toast" role="status" inert><span id="toast-text"></span><button id="toast-action" class="text-btn" type="button">Undo</button></div>
+
+<div id="chat-menu" class="menu chat-menu" role="menu" aria-label="Chat" inert>
+  <button id="chat-pin" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Pin</span></button>
+  <button id="chat-name" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span>Rename</span></button>
+  <button id="chat-share" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span>Share</span></button>
+  <button id="chat-copy" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy chat</span></button>
+  <button id="chat-file" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Save as a file</span></button>
+  <button id="chat-remove" class="bad" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Delete</span></button>
+</div>
+
+<dialog id="person" class="sheet person" aria-labelledby="person-title">
+  <h2 id="person-title">About you</h2>
+  <p>Only you see this. It’s kept on your Home Assistant.</p>
+  <label class="field">What should it call you?<input id="person-call" type="text" maxlength="40" autocomplete="off"></label>
+  <label class="field">How should it answer you?<textarea id="person-rules" rows="3" maxlength="4000" placeholder="For example: keep it short, and use metric units."></textarea></label>
+  <button id="person-memory" class="setting" type="button" role="switch" aria-checked="true"><svg class="icon" aria-hidden="true"><use href="#i-think"/></svg><span>Memory<small>Learns lasting things about you from your chats</small></span><i class="switch" aria-hidden="true"></i></button>
+  <div id="memories" class="memories">
+    <strong id="memories-text"></strong>
+    <ul id="memories-list"></ul>
+    <button id="memories-clear" class="text-btn" type="button">Forget everything</button>
+  </div>
+  <button id="person-phone" class="setting" type="button" role="switch" aria-checked="true"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Notify my iPhone<small>When an answer or work session is ready and you’ve left. It comes from the app on your iPhone.</small></span><i class="switch" aria-hidden="true"></i></button>
+  <button id="person-here" class="setting" type="button" role="switch" aria-checked="true"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Tell me on this computer<small>When this window is in the background</small></span><i class="switch" aria-hidden="true"></i></button>
+  <p id="person-error" class="sheet-error" role="alert" hidden></p>
+  <div class="sheet-actions"><button id="person-close" class="primary pill" type="button">Done</button></div>
+</dialog>
+
+<dialog id="key-dialog" class="sheet" aria-labelledby="key-title">
+  <form id="key-form">
+    <h2 id="key-title">Connect this device</h2>
+    <p>On your PC, open {{APP_NAME}}, choose Phones and Macs, then Add a Device. Type the code it shows.</p>
+    <input id="key-input" class="code-input" type="text" aria-label="Code from your PC" placeholder="XXXX-XXXX" maxlength="11" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <p id="key-error" class="sheet-error" role="alert" hidden></p>
+    <div class="sheet-actions">
+      <button id="key-cancel" class="glass pill" type="button">Cancel</button>
+      <button class="primary pill" type="submit">Connect</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="devices" class="sheet" aria-labelledby="devices-title">
+  <h2 id="devices-title">Phones and Macs</h2>
+  <div id="devices-main">
+    <p id="devices-text"></p>
+    <div id="devices-pc" class="devices-pc" hidden></div>
+    <ul id="devices-list" class="devices-list"></ul>
+    <div class="sheet-actions">
+      <button id="devices-close" class="glass pill" type="button">Done</button>
+      <button id="devices-add" class="primary pill" type="button">Add a Device</button>
+    </div>
+  </div>
+  <div id="devices-code" hidden>
+    <p>On the new device, open {{APP_NAME}} and type this code. It works once, for 10 minutes, on your home Wi‑Fi.</p>
+    <div id="code-person" class="devices-pc" hidden></div>
+    <output id="code" class="code-big" aria-live="polite"></output>
+    <div class="sheet-actions"><button id="code-cancel" class="glass pill" type="button">Cancel</button></div>
+  </div>
+</dialog>
+
+<dialog id="photo" class="viewer" aria-label="Photo">
+  <img id="photo-large" alt="">
+  <button class="glass round" type="button" aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+</dialog>
+
+<dialog id="folder-dialog" class="sheet" aria-labelledby="folder-title">
+  <form id="folder-form">
+    <h2 id="folder-title">Open a folder</h2>
+    <p>Paste the folder’s full address. The AI can only use files inside it.</p>
+    <input id="folder-input" type="text" aria-label="Folder" placeholder="C:\Users\you\project" autocomplete="off" spellcheck="false" required>
+    <p id="folder-error" class="sheet-error" role="alert" hidden></p>
+    <div class="sheet-actions">
+      <button id="folder-cancel" class="glass pill" type="button">Cancel</button>
+      <button class="primary pill" type="submit">Open</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="markdown.js"></script>
+<script src="files.js"></script>
+<script src="app.js"></script>
+<script src="sync.js"></script>
+<script src="code.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

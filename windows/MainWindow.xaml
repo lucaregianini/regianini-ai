@@ -1,0 +1,61 @@
+<Window x:Class="LocalAI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Regianini AI" Icon="app.ico" Width="1180" Height="780" MinWidth="420" MinHeight="520"
+        WindowStartupLocation="CenterScreen" Background="#151515" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style x:Key="Pill" TargetType="Button">
+      <Setter Property="Foreground" Value="#161616" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Height" Value="44" />
+      <Setter Property="Padding" Value="24,0" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bg" Background="White" CornerRadius="22" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Background" Value="#E4E4E4" /></Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bg" Property="Background" Value="#CFCFCF" />
+                <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.97" ScaleY="0.97" /></Setter.Value></Setter>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <wv2:WebView2 x:Name="Web" DefaultBackgroundColor="#151515" Visibility="Hidden" />
+    <!-- Shown until the chat is ready, and again if it can't be reached. -->
+    <StackPanel x:Name="Cover" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="440" Margin="24">
+      <Viewbox Width="72" HorizontalAlignment="Center">
+        <Canvas Width="78" Height="82">
+          <Canvas Canvas.Left="-11" Canvas.Top="11">
+            <Path Fill="#FFD23D" Data="M38 10C36 -4 48 -14 66 -11C60 -8 59 -5 60 -2C66 -4 71 -2 74 2C66 2 62 6 60 11Z" />
+            <Rectangle Canvas.Left="11" Canvas.Top="5" Width="78" Height="66" RadiusX="30" RadiusY="30">
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#5B93FF" Offset="0" /><GradientStop Color="#2F63FF" Offset="0.55" /><GradientStop Color="#1B3FD6" Offset="1" /></LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Canvas.Left="21" Canvas.Top="18" Width="58" Height="40" RadiusX="17" RadiusY="17" Fill="#14151F" />
+            <Canvas x:Name="Eyes">
+              <Canvas.RenderTransform><TranslateTransform x:Name="Look" /></Canvas.RenderTransform>
+              <Rectangle Canvas.Left="37" Canvas.Top="29.5" Width="8" Height="17" RadiusX="4" RadiusY="4" Fill="#E4F6FF" />
+              <Rectangle Canvas.Left="55" Canvas.Top="29.5" Width="8" Height="17" RadiusX="4" RadiusY="4" Fill="#E4F6FF" />
+            </Canvas>
+          </Canvas>
+        </Canvas>
+      </Viewbox>
+      <TextBlock x:Name="CoverTitle" Text="Starting…" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="24" Foreground="#ECECEC" TextAlignment="Center" TextWrapping="Wrap" Margin="0,24,0,0" />
+      <TextBlock x:Name="CoverText" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="15" Foreground="#B4B4B4" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0" />
+      <Button x:Name="Retry" Content="Try again" Style="{StaticResource Pill}" HorizontalAlignment="Center" Margin="0,24,0,0" Visibility="Collapsed" Click="OnRetry" />
+    </StackPanel>
+  </Grid>
+</Window>
